@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator desk | Legally Brief</title>
+<meta name="description" content="A weekly brief on legal current affairs, with opinion.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <a class="name" href="./">Legally Brief</a>
+  <p>One legal current affairs story a week, with our view on it</p>
+  <hr class="double-rule">
+</header>
+<main>
+<section id="signin">
+  <h1>Creator sign in</h1>
+  <p class="hint">Only someone holding your GitHub access key can publish. The README explains how to create one.</p>
+  <form id="signin-form">
+    <label for="repo">Repository</label>
+    <input type="text" id="repo" placeholder="your-username/legally-brief" autocomplete="username" required>
+    <label for="token">Access key</label>
+    <input type="password" id="token" autocomplete="current-password" required>
+    <label class="check"><input type="checkbox" id="remember"> Stay signed in on this device (your own computer only)</label>
+    <div class="actions"><button class="primary" type="submit">Sign in</button></div>
+  </form>
+</section>
+
+<section id="desk" hidden>
+  <div class="actions"><button type="button" id="new">New brief</button><button type="button" id="signout">Sign out</button></div>
+  <h1 id="form-title">New brief</h1>
+  <form id="post-form">
+    <label for="title">Title</label>
+    <input type="text" id="title" maxlength="200" required>
+    <label for="date">Date</label>
+    <input type="date" id="date" required>
+    <p class="hint" id="week-hint"></p>
+    <label for="summary">One-line summary (optional)</label>
+    <input type="text" id="summary" maxlength="200">
+
+    <label for="doc">Document for readers to download</label>
+    <p class="hint">Word or PDF, up to 25 MB. A Word file (.docx) can also fill in the text and pictures below.</p>
+    <input type="file" id="doc" accept=".docx,.doc,.pdf,.odt,.rtf">
+    <p class="hint" id="doc-current"></p>
+    <div class="actions">
+      <button type="button" id="import" hidden>Use this Word file as the blog text</button>
+      <button type="button" id="remove-doc" hidden>Remove document</button>
+    </div>
+
+    <label id="editor-label">Blog text</label>
+    <div class="toolbar" role="toolbar" aria-label="Formatting">
+      <button type="button" data-block="h2">Heading</button>
+      <button type="button" data-block="p">Normal text</button>
+      <button type="button" data-cmd="bold"><b>Bold</b></button>
+      <button type="button" data-cmd="italic"><i>Italic</i></button>
+      <button type="button" data-block="blockquote">Quote</button>
+      <button type="button" data-cmd="insertUnorderedList">Bullet list</button>
+      <button type="button" data-cmd="insertOrderedList">Numbered list</button>
+      <button type="button" id="link">Link</button>
+      <button type="button" id="image">Add image</button>
+    </div>
+    <div class="actions" id="link-row" hidden>
+      <input type="url" id="link-url" placeholder="https://…" aria-label="Link address">
+      <button type="button" id="link-apply">Add link</button>
+    </div>
+    <input type="file" id="image-file" accept="image/png,image/jpeg,image/gif,image/webp" multiple hidden>
+    <div id="editor" class="prose" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="editor-label"></div>
+
+    <div class="actions"><button class="primary" type="submit" id="publish">Publish</button></div>
+  </form>
+  <p id="status" role="status"></p>
+  <h2>Published briefs</h2>
+  <ul class="manage" id="manage"></ul>
+</section>
+<p id="signin-status" role="alert"></p>
+</main>
+<footer>Views expressed are the author's own and are not legal advice.</footer>
+</div>
+<script src="assets/vendor/purify.min.js"></script>
+<script src="assets/vendor/mammoth.browser.min.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/admin.js"></script>
+</body>
+</html>
