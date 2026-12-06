@@ -66,6 +66,7 @@ async function showPost() {
         LB.el('a', { class: 'button', href: p.doc.path, download: p.doc.name }, 'Download the document'),
         LB.el('small', {}, p.doc.name + ' (' + LB.size(p.doc.size) + ')')));
     }
+    if (window.LBComments) LBComments.mount(root, slug);
   } catch (e) {
     root.textContent = '';
     root.append(LB.el('p', { class: 'note' }, e.status === 404

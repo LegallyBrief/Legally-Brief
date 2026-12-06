@@ -16,6 +16,8 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
 img{max-width:100%;height:auto}
 h1,h2,h3{font-size:var(--heading-size);line-height:1.35;text-wrap:balance}
 
+.contact{margin:0;padding:14px 20px 0;font-size:8pt;text-align:left}
+.contact + .wrap .masthead{padding-top:24px}
 .masthead{text-align:center;padding:48px 0 0}
 .masthead .name{display:block;font-weight:bold;text-transform:uppercase;letter-spacing:.32em;text-indent:.32em;text-decoration:none}
 .masthead p{margin:6px 0 24px;font-style:italic;color:var(--muted)}
@@ -58,19 +60,40 @@ button:disabled{opacity:.45;cursor:default}
 /* Creator desk */
 label{display:block;margin:20px 0 4px;font-weight:bold}
 .hint{font-weight:normal;color:var(--muted);font-size:var(--body-size);margin:4px 0}
-input[type=text],input[type=password],input[type=date],input[type=url]{width:100%;font:inherit;padding:8px 10px;border:1px solid #777;border-radius:var(--radius);background:var(--paper);color:var(--ink)}
+input[type=text],input[type=password],input[type=date],input[type=url],textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid #777;border-radius:var(--radius);background:var(--paper);color:var(--ink)}
 input[type=file]{font:inherit;font-size:var(--body-size);max-width:100%}
 .check{display:flex;gap:8px;align-items:center;font-weight:normal}
 .toolbar{position:sticky;top:0;background:var(--paper);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;z-index:2}
 .toolbar button{font-size:var(--body-size);padding:4px 10px}
 #editor{border:1px solid #777;border-radius:var(--radius);min-height:22rem;padding:16px 20px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px;align-items:center}
-#status{min-height:1.5em}
-#status.error{color:var(--error)}
+#status,#comments-status{min-height:1.5em}
+#status.error,#comments-status.error{color:var(--error)}
 .manage{list-style:none;padding:0}
 .manage li{border:1px solid var(--rule);border-radius:var(--radius);margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px}
 .manage li span{flex:1 1 16rem;min-width:0}
 .manage button{font-size:var(--body-size);padding:3px 12px}
+.manage .c-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.manage small{display:block;color:var(--muted);font-size:var(--body-size)}
+
+/* Reader comments */
+.comments{margin:48px 0 0}
+.comments .hint{margin:0 0 16px}
+.comments textarea{display:block;resize:vertical;line-height:1.5;font-size:var(--body-size)}
+.comment-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:10px}
+.count{font-size:var(--body-size);color:var(--muted)}
+#comment-status{min-height:1.5em;font-size:var(--body-size)}
+#comment-status.error{color:var(--error)}
+.comment-list{list-style:none;margin:8px 0 0;padding:0}
+.comment{border:1px solid var(--rule);border-radius:var(--radius);padding:14px 18px;margin-top:12px;font-size:var(--body-size)}
+.comment p{margin:0}
+.comment .meta{color:var(--muted);font-style:italic}
+.comment .text{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.empty{color:var(--muted);font-style:italic;font-size:var(--body-size);padding:8px 0}
+button.like{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 6px;margin-left:-6px;font-size:var(--body-size)}
+button.like:hover:not(:disabled){background:transparent;color:var(--ink);opacity:.65}
+button.like[aria-pressed="true"] svg{fill:currentColor}
+.sr,.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 [hidden]{display:none!important}
 
 @media (max-width:600px){

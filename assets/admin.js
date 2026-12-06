@@ -74,7 +74,7 @@
       }
       $('signin').hidden = true; $('desk').hidden = false; $('signin-status').textContent = '';
       $('token').value = '';
-      reset(); renderManage();
+      reset(); renderManage(); loadComments();
     } catch (e) { $('signin-status').textContent = e.message; }
   }
   $('signin-form').addEventListener('submit', e => {
@@ -285,7 +285,7 @@
           ...(await mediaFiles(slug, ref)).map(path => ({ path, remove: true })),
           { path: 'posts/index.json', text: JSON.stringify(result, null, 1) }];
       });
-      posts = result; lock(false); if (editing === slug) reset(); renderManage();
+      posts = result; forgetComments(slug); lock(false); if (editing === slug) reset(); renderManage();
       status('Deleted. The site will update in a minute or two.');
     } catch (e) { lock(false); status(e.message, true); }
   }
@@ -303,6 +303,57 @@
       ul.append(LB.el('li', {}, LB.el('span', {}, LB.weekLabel(p.date) + ': ' + p.title), ed, del));
     });
   }
+
+  /* ---------- Reader comments ---------- */
+  const commentsBase = () => ((window.LB_CONFIG && window.LB_CONFIG.commentsUrl) || '').replace(/\/+$/, '');
+  async function commentsApi(path, method = 'GET') {
+    const r = await fetch(commentsBase() + path, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + token } });
+    if (!r.ok) throw Object.assign(new Error('failed'), { status: r.status });
+    return r.json();
+  }
+  const commentsStatus = (text, bad) => { $('comments-status').textContent = text; $('comments-status').className = bad ? 'error' : ''; };
+  async function forgetComments(slug) {
+    if (!commentsBase()) return;
+    try { await commentsApi('/posts/' + encodeURIComponent(slug), 'DELETE'); } catch {}
+    loadComments();
+  }
+  async function loadComments() {
+    const ul = $('comment-list'); ul.textContent = '';
+    if (!commentsBase()) {
+      $('comments-hint').textContent = 'Reader comments are not switched on yet. UPDATE-GUIDE.md explains how to set them up.';
+      $('comments-refresh').hidden = true; commentsStatus(''); return;
+    }
+    $('comments-refresh').hidden = false;
+    $('comments-hint').textContent = 'Newest first. Readers can see every comment until you delete it.';
+    commentsStatus('Loading comments…');
+    try {
+      const { comments } = await commentsApi('/admin/comments');
+      const titles = Object.fromEntries(posts.map(p => [p.slug, p.title]));
+      commentsStatus(comments.length ? '' : 'No comments yet.');
+      comments.forEach(c => {
+        const del = LB.el('button', { type: 'button' }, 'Delete');
+        const li = LB.el('li', {}, LB.el('span', {},
+          LB.el('small', {}, (titles[c.post] || c.post) + ' · ' + LB.longDate(new Date(c.created)) + ' · ' + c.likes + (c.likes === 1 ? ' like' : ' likes')),
+          LB.el('span', { class: 'c-text' }, c.body)), del);
+        del.addEventListener('click', async () => {
+          if (!del.dataset.armed) {
+            del.dataset.armed = '1'; del.textContent = 'Confirm delete';
+            setTimeout(() => { delete del.dataset.armed; del.textContent = 'Delete'; }, 4000);
+            return;
+          }
+          del.disabled = true;
+          try { await commentsApi('/comments/' + c.id, 'DELETE'); li.remove(); commentsStatus('Comment deleted.'); }
+          catch { del.disabled = false; commentsStatus('That comment could not be deleted. Try again.', true); }
+        });
+        ul.append(li);
+      });
+    } catch (e) {
+      commentsStatus(e.status === 401 || e.status === 403
+        ? 'The comments service did not accept your key. Check the REPO setting in Cloudflare.'
+        : 'Could not reach the comments service. Check the address in assets/config.js.', true);
+    }
+  }
+  $('comments-refresh').addEventListener('click', loadComments);
 
   /* ---------- Start ---------- */
   let saved = null;
